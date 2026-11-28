@@ -1,2 +1,323 @@
 <!DOCTYPE html>
-<hrhtml
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Design Studio — Semantic Layout</title>
+  <meta name="description" content="A sample home page laid out in semantic HTML5 regions with header, navigation, main content, asides, and footer.">
+  <meta name="keywords" content="HTML5, semantic layout, web design, header, nav, article, section, aside, footer">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <meta property="og:title" content="Web Design Studio — Semantic Layout">
+  <meta property="og:description" content="A sample home page laid out in semantic regions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/home.html">
+  <meta property="og:image" content="https://example.com/og-preview.png">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      line-height: 1.3;
+      padding: 18px;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      border: 2px solid #222222;
+      background-color: #ffffff;
+    }
+
+    .tag-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #111111;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 24% 76%;
+      border-bottom: 2px solid #222222;
+    }
+
+    .header-left {
+      border-right: 2px solid #222222;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .header-right {
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .header-right h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .header-right p {
+      font-size: 0.95rem;
+    }
+
+    nav {
+      border-bottom: 2px solid #222222;
+      padding: 9px 14px;
+      text-align: center;
+    }
+
+    .nav-links {
+      margin-top: 2px;
+    }
+
+    .nav-links a {
+      color: #111111;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 12px;
+    }
+
+    .nav-links a.active {
+      text-decoration: underline;
+    }
+
+    .columns-grid {
+      display: grid;
+      grid-template-columns: 24% 52% 24%;
+    }
+
+    aside.left-aside {
+      border-right: 2px solid #222222;
+      border-bottom: 2px solid #222222;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    main {
+      border-bottom: 2px solid #222222;
+      display: flex;
+      flex-direction: column;
+    }
+
+    aside.right-aside {
+      border-left: 2px solid #222222;
+      border-bottom: 2px solid #222222;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    aside h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    aside ul {
+      padding-left: 20px;
+      font-size: 0.94rem;
+      text-align: left;
+    }
+
+    aside li {
+      margin-bottom: 4px;
+    }
+
+    aside a {
+      color: #111111;
+      text-decoration: none;
+    }
+
+    aside a.underline-link {
+      text-decoration: underline;
+    }
+
+    article,
+    section {
+      flex: 1;
+      padding: 12px 18px;
+      border-bottom: 2px solid #222222;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+    article h2,
+    section h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    article p,
+    section p {
+      font-size: 0.94rem;
+      max-width: 420px;
+    }
+
+    section ol {
+      padding-left: 18px;
+      font-size: 0.92rem;
+      text-align: left;
+      margin-top: 2px;
+    }
+
+    section li {
+      margin-bottom: 2px;
+    }
+
+    footer {
+      display: contents;
+    }
+
+    .footer-left {
+      border-right: 2px solid #222222;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-left .studio-text {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .footer-center {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .footer-right {
+      border-left: 2px solid #222222;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header>
+      <div class="header-left">
+        <span class="tag-label">&lt;header&gt;</span>
+        <div class="brand-name">WDS</div>
+      </div>
+      <div class="header-right">
+        <h1>Web Design Studio</h1>
+        <p>A sample home page laid out in semantic regions.</p>
+      </div>
+    </header>
+
+    <nav>
+      <span class="tag-label">&lt;nav&gt;</span>
+      <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#structure">Structure</a>
+        <a href="#index">Index</a>
+      </div>
+    </nav>
+
+    <div class="columns-grid">
+      <aside class="left-aside">
+        <span class="tag-label">&lt;aside&gt;</span>
+        <h2>Notes</h2>
+        <ul>
+          <li>Header on top</li>
+          <li>Main in the center</li>
+          <li>Aside on each side</li>
+        </ul>
+      </aside>
+
+      <main>
+        <article id="home">
+          <span class="tag-label">&lt;article&gt;</span>
+          <h2>Page outline</h2>
+          <p>The center column holds the main content, divided into three equal regions.</p>
+        </article>
+
+        <section id="structure">
+          <span class="tag-label">&lt;section&gt;</span>
+          <h2>Practice</h2>
+          <ol>
+            <li>Mark the header and the nav first.</li>
+            <li>Stack the article and sections in main.</li>
+            <li>Place an aside on each side.</li>
+          </ol>
+        </section>
+
+        <section id="index">
+          <span class="tag-label">&lt;section&gt;</span>
+          <h2>Check</h2>
+          <p>The footer repeats the same three columns as the page body.</p>
+        </section>
+      </main>
+
+      <aside class="right-aside">
+        <span class="tag-label">&lt;aside&gt;</span>
+        <h2>Open next</h2>
+        <ul>
+          <li><a href="#structure">Structure</a></li>
+          <li><a href="#index">Index</a></li>
+          <li><a href="#styled-page" class="underline-link">Styled page</a></li>
+        </ul>
+      </aside>
+
+      <footer>
+        <div class="footer-left">
+          <span class="tag-label">&lt;footer&gt;</span>
+          <div class="studio-text">Studio</div>
+        </div>
+        <div class="footer-center">Web Design Studio</div>
+        <div class="footer-right">Semantic layout</div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
